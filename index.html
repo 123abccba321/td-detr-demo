@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<noscript><meta http-equiv="refresh" content="0;url=https://calls-establishment-competitive-domain.trycloudflare.com"></noscript>
+<title>TD-DETR 纺织缺陷智能质检平台</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: radial-gradient(circle at 50% 35%, #0c2244 0%, #040b19 68%, #020611 100%);
+    font-family: "Microsoft YaHei", "PingFang SC", -apple-system, sans-serif;
+    color: #eaf6ff;
+  }
+  .card {
+    width: min(440px, 100%);
+    padding: 30px 24px 26px;
+    border-radius: 18px;
+    border: 1px solid rgba(77, 232, 255, 0.28);
+    background: rgba(6, 17, 38, 0.86);
+    box-shadow: 0 20px 56px rgba(0, 0, 0, 0.65), 0 0 32px rgba(77, 232, 255, 0.14);
+    text-align: center;
+  }
+  .pill {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(77, 232, 255, 0.4);
+    background: rgba(10, 34, 68, 0.8);
+    font: 600 11px Consolas, monospace;
+    letter-spacing: 2px;
+    color: #7eeeff;
+    margin-bottom: 14px;
+  }
+  h1 {
+    margin: 0 0 8px;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  p {
+    margin: 0 0 20px;
+    font-size: 13.5px;
+    color: #9ec8ea;
+    line-height: 1.5;
+  }
+  .spinner {
+    width: 34px;
+    height: 34px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    border: 3px solid rgba(77, 232, 255, 0.18);
+    border-top-color: #4de8ff;
+    animation: spin 0.85s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .btn {
+    display: inline-block;
+    padding: 11px 26px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #27b9f5, #2b7bff);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 6px 20px rgba(43, 123, 255, 0.42);
+  }
+  .meta {
+    margin-top: 16px;
+    font: 11px/1.4 Consolas, monospace;
+    color: rgba(142, 210, 248, 0.72);
+    word-break: break-all;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="pill">TD-DETR · CLOUD DEMO</div>
+  <h1>正在接入 TD-DETR 质检平台</h1>
+  <p id="msg">正在获取最新安全通道地址，即将自动跳转…</p>
+  <div class="spinner" aria-hidden="true"></div>
+  <a class="btn" id="goBtn" href="https://calls-establishment-competitive-domain.trycloudflare.com">立即进入平台</a>
+  <div class="meta" id="metaTxt">https://calls-establishment-competitive-domain.trycloudflare.com</div>
+</div>
+<script>
+(function () {
+  var FALLBACK_URL = "https://calls-establishment-competitive-domain.trycloudflare.com";
+  var qs = new URLSearchParams(location.search);
+  var rawTo = qs.get("to") || "";
+  var subPath = (rawTo && rawTo.charAt(0) === "/" && rawTo.indexOf("//") !== 0) ? rawTo : "";
+  var hash = location.hash || "";
+
+  function go(baseUrl) {
+    var base = String(baseUrl || FALLBACK_URL).replace(/\/+$/, "");
+    var dest = base + subPath + hash;
+    var btn = document.getElementById("goBtn");
+    var meta = document.getElementById("metaTxt");
+    if (btn) btn.href = dest;
+    if (meta) meta.textContent = dest;
+    window.location.replace(dest);
+  }
+
+  try {
+    var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 2200) : null;
+    fetch("./url.json?t=" + Date.now(), { cache: "no-store", signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (timer) clearTimeout(timer);
+        if (d && typeof d.url === "string" && d.url.indexOf("https://") === 0) {
+          go(d.url);
+        } else {
+          go(FALLBACK_URL);
+        }
+      })
+      .catch(function () {
+        if (timer) clearTimeout(timer);
+        go(FALLBACK_URL);
+      });
+  } catch (e) {
+    go(FALLBACK_URL);
+  }
+})();
+</script>
+</body>
+</html>
